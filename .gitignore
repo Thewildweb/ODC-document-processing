@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.env
+
+# Models
+gpu-worker/models/
+*.gguf
+*.bin
+
+# Logs
+*.log
+
+# Test fixtures (large files)
+tests/fixtures/*.pdf
+
+# macOS
+.DS_Store

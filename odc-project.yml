@@ -1,0 +1,27 @@
+name: ODC-document-processing
+description: Centralized document processing service for ODC projects
+version: 0.1.0
+
+services:
+  - cpu-worker
+  - gpu-worker
+
+dependencies:
+  - MinIO
+  - ClickHouse
+
+workers:
+  cpu:
+    type: nomad
+    image: odc/docproc-worker
+    replicas: 2
+  gpu:
+    type: systemd
+    device: nvidia-3060
+    replicas: 1
+
+projects:
+  - aanbestedingen
+  - insolventies
+  - subsidies
+  - jaarstukken

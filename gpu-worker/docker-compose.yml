@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  gpu-worker:
+    build: .
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=0
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT:-localhost:9000}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin}
+      - PROJECTS=${PROJECTS:-aanbestedingen,insolventies,subsidies,jaarstukken}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - POLL_INTERVAL=${POLL_INTERVAL:-10}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+    volumes:
+      - ./src:/app/src:ro
+      - ./models:/app/models
+    restart: unless-stopped

@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  cpu-worker:
+    build: .
+    environment:
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT:-localhost:9000}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin}
+      - CLICKHOUSE_HOST=${CLICKHOUSE_HOST:-localhost}
+      - CLICKHOUSE_PORT=${CLICKHOUSE_PORT:-9000}
+      - PROJECTS=${PROJECTS:-aanbestedingen,insolventies,subsidies,jaarstukken}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - POLL_INTERVAL=${POLL_INTERVAL:-10}
+    volumes:
+      - ./src:/app/src:ro
+    restart: unless-stopped

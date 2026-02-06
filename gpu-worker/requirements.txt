@@ -1,0 +1,14 @@
+# ODC infrastructure
+git+https://github.com/openstate/odc-lib.git
+
+# Embeddings
+sentence-transformers>=3.0.0
+torch>=2.0.0
+
+# LLM inference
+llama-cpp-python>=0.3.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+tenacity>=8.2.0
